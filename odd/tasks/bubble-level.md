@@ -16,7 +16,7 @@ The owner wants to level shelves and surfaces with the phone instead of a physic
 ## Constraints
 
 - `CLAUDE.md` governs: no comments anywhere, components built first in `ui/components` and never duplicated, light and dark theme, UI strings in `strings.xml` (es/en).
-- Versions follow the reference project at `/Users/willpilares/Documents/Personal/Projects/spendmaster-mobile` (AGP 9.2.1, Kotlin 2.3.21, KSP 2.3.9, Hilt 2.60, Compose BOM 2026.06.00, Gradle 9.6.1, compileSdk 37, targetSdk 36, minSdk 24, Java 21).
+- Versions follow the reference project at `/Users/willpilares/Documents/Personal/Projects/spendmaster-mobile` (AGP 9.2.1, Kotlin 2.3.21, KSP 2.3.9, Hilt 2.60, Compose BOM 2026.06.00, Gradle 9.6.1, compileSdk 37, targetSdk 36, Java 21). minSdk is 26 (Android 8.0), decided by the owner on 2026-12-26; the reference uses 24.
 - Package and application id: `com.evenout`.
 
 ## Delivery
@@ -28,7 +28,7 @@ The owner wants to level shelves and surfaces with the phone instead of a physic
 
 ## Checklist
 
-- [ ] **T1 Project skeleton.** Gradle project, version catalog, wrapper, Hilt application, single activity with an empty Compose screen. Route: delegated direct (writer trigger: more than two non-trivial files; preparation trigger: reads the reference build setup). Test-first exception: no behaviour exists yet, so there is no meaningful RED; the check is the build. Checks: `./gradlew :app:assembleDebug`, `./gradlew :app:testDebugUnitTest`, no comments in authored files.
+- [x] **T1 Project skeleton.** Gradle project, version catalog, wrapper, Hilt application, single activity with an empty Compose screen. Route: delegated direct (writer trigger: more than two non-trivial files; preparation trigger: reads the reference build setup). Test-first exception: no behaviour exists yet, so there is no meaningful RED; the check is the build. Checks: `./gradlew :app:assembleDebug`, `./gradlew :app:testDebugUnitTest`, no comments in authored files.
 - [ ] **T2 Theme and tokens.** Light and dark colour schemes, typography, spacing and shape tokens in `ui/theme`.
 - [ ] **T3 Domain.** Gravity vector to angles, bubble position, smoothing filter, calibration, posture detection. Test first.
 - [ ] **T4 Data.** Gravity sensor with accelerometer fallback exposed as a `Flow`; DataStore for the calibration offset.
@@ -47,6 +47,9 @@ The owner wants to level shelves and surfaces with the phone instead of a physic
 
 - 2026-12-26: `CLAUDE.md` committed on `main` as `15acba1`. Branch `feat/bubble-level` created.
 
+- 2026-12-26: T1 committed as `9f9170d`. `./gradlew :app:assembleDebug` passed (writer, independent verifier from clean, and parent rerun after two fixes). `./gradlew :app:testDebugUnitTest` passed with NO-SOURCE, so it proves nothing until T3 adds tests. Comment scan clean. Assessed tier: high; receipt-driven development off, so no native review. Independent verifier: pass with notes; redundant manifest attributes and a duplicate ignore rule were fixed.
+- Open from T1: `allowBackup` is on with no rules, to decide before T4; `core-ktx`, lifecycle, `ui-graphics` and JUnit are declared ahead of use. The adaptive-only launcher icon was resolved by raising minSdk to 26.
+
 ## Next step
 
-T1.
+T2.
